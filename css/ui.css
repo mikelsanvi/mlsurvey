@@ -926,6 +926,13 @@ a.scrollup i {
     margin-right: -12px;
 }
 
+/* Los que van tras el selector (ML_MENU_ICON_LAST) se pegan a él por la
+   izquierda, con el mismo hueco de 4px. */
+.ml-nav-icon--last {
+    margin-right: 0;
+    margin-left: -12px;
+}
+
 .ml-nav-icon.is-active,
 .ml-nav-icon.is-active:hover,
 .ml-nav-icon.is-active:focus {

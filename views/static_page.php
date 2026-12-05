@@ -13,6 +13,14 @@ class StaticPage extends View
     }
 
     #[Override]
+    public function getMenuGroup()
+    {
+        if (isset($_REQUEST["page"]) && $_REQUEST["page"] === "faq")
+            return ML_MENU_GROUP_FAQ;
+        return parent::getMenuGroup();
+    }
+
+    #[Override]
     public function show()
     {
         if (!isset($_REQUEST["page"])) {

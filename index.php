@@ -147,22 +147,30 @@ $view->doInit();
 							</ul>
 						</div>
 						<?php
-						/* Fuera del menú plegable: el icono se ve también en el móvil. */
+						/* Fuera del menú plegable: el icono se ve también en el móvil.
+						   $last elige las entradas que van tras el selector de tema. */
+						$showMenuIcons = function (bool $last) use ($menuarray, $view) {
 						foreach ($menuarray as $menuitem) {
 							if (!isset($menuitem[ML_MENU_ICON]))
 								continue;
+							if (!empty($menuitem[ML_MENU_ICON_LAST]) !== $last)
+								continue;
 							$active = $menuitem[ML_MENU_GROUP] == $view->getMenuGroup();
 						?>
-							<a class="ml-nav-icon<?= $active ? " is-active" : ""; ?>"
+							<a class="ml-nav-icon<?= $last ? " ml-nav-icon--last" : ""; ?><?= $active ? " is-active" : ""; ?>"
 								href="<?= h($menuitem[ML_MENU_LOCATION]); ?>"
 								title="<?= h($menuitem[ML_MENU_ENTRY]); ?>"
 								<?= $active ? 'aria-current="page"' : ""; ?>>
 								<?= mlIcon($menuitem[ML_MENU_ICON]); ?>
 								<span class="sr-only"><?= h($menuitem[ML_MENU_ENTRY]); ?></span>
 							</a>
-						<?php } ?>
+						<?php }
+						};
+						$showMenuIcons(false);
+						?>
 					<?php endif; ?>
 					<?php include 'include/themeswitcher.php'; ?>
+					<?php if ($view->showNavigation()) $showMenuIcons(true); ?>
 				</div>
 
 			</div>
