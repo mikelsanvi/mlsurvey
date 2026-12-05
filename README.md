@@ -171,6 +171,16 @@ The participation request form is protected with [ALTCHA](https://altcha.org/), 
 proof of work captcha that needs no external service: the widget is served from
 `js/altcha/` and the challenges are generated and checked by `utils/altcha.php`.
 
+### Delete unsubscribed participants
+Participants who asked to unsubscribe are not deleted at once. Run periodically (e.g. from cron):
+```sh
+php deleteunsubscribed.php [--dry-run]
+```
+It deletes from `Participants` (and their rows in `Voted`, `Unsubscriptions` and `Verifications`)
+every participant with a confirmed unsubscription, except those who voted in a survey that is
+still open: they are deleted in a later run, once the survey has ended. With `--dry-run` it only
+lists who would be deleted.
+
 ### Configure the mail bounce checker
 For avoiding conflicts with a wrong typed email address the application comes with a script 
 (`checkbounce.php`) that cleans the `Participats`: when the account verification message

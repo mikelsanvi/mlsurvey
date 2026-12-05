@@ -1,3 +1,6 @@
+# Unreleased
+- Nuevo script `deleteunsubscribed.php` que borra de `Participants` a quienes han pedido la baja, salvo si han votado en una consulta que sigue abierta (`--dry-run` para ver a quién borraría).
+
 # 1.8
 - Se vota identificándose con el certificado electrónico, igual que al registrarse: el botón «Participar en la consulta» lleva a `participate?sid=N` en `registration_url`, que lee el DNI del certificado y busca la cuenta registrada con él. Ya no se envían correos para votar: desaparecen el formulario de correo de cada consulta, los enlaces de participación y la página `resend`.
 - El correo solo sirve para verificar la cuenta: al registrarse se envía un enlace (`verify?code=...`) que caduca en 30 minutos y hasta que no se abre no se puede votar. Nueva tabla `Verifications`, que guarda solo el SHA-256 del código. Si el enlace no llega o caduca, en «Regístrate» (identificándose con el certificado) se puede pedir otro, con 5 minutos entre envíos, o corregir la dirección. Un registro que no se verifica a tiempo deja libres su DNI y su dirección.
